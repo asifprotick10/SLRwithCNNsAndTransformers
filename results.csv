@@ -1,0 +1,281 @@
+step,model,features,dataset,subset,seed,val_top1,test_frame_acc,test_top1,test_top5,weights
+4a,"Transformer (T=16): full frame, minus video mean",frozen,extractionmedium,WLASL100,42,0.1658,,0.1658,0.3057,
+4a,"Transformer (T=16): full frame, minus video mean",frozen,extractionmedium,WLASL100,43,0.1865,,0.1451,0.3212,
+4a,"Transformer (T=16): full frame, minus video mean",frozen,extractionmedium,WLASL100,44,0.114,,0.1606,0.3161,
+4a,"Transformer (T=16): hands only, minus video mean",frozen,extractionmedium,WLASL100,42,0.2124,,0.1917,0.3575,
+4a,"Transformer (T=16): hands only, minus video mean",frozen,extractionmedium,WLASL100,43,0.1813,,0.1865,0.3005,
+4a,"Transformer (T=16): hands only, minus video mean",frozen,extractionmedium,WLASL100,44,0.1813,,0.1658,0.3264,
+4a,"Transformer (T=16): full frame + hands, minus video mean",frozen,extractionmedium,WLASL100,42,0.1813,,0.1917,0.3627,
+4a,"Transformer (T=16): full frame + hands, minus video mean",frozen,extractionmedium,WLASL100,43,0.1865,,0.1762,0.3316,
+4a,"Transformer (T=16): full frame + hands, minus video mean",frozen,extractionmedium,WLASL100,44,0.2124,,0.1813,0.3679,
+4a,"Transformer (T=16): full frame + hands, frame differences",frozen,extractionmedium,WLASL100,42,0.0777,,0.0777,0.1813,
+4a,"Transformer (T=16): full frame + hands, frame differences",frozen,extractionmedium,WLASL100,43,0.0518,,0.0622,0.1606,
+4a,"Transformer (T=16): full frame + hands, frame differences",frozen,extractionmedium,WLASL100,44,0.0725,,0.0725,0.2124,
+4b,"Transformer (T=16): full frame + hands, signer-adversarial (λ=1.0)",frozen,extractionmedium,WLASL100,42,0.3161,,0.2642,0.513,
+4b,"Transformer (T=16): full frame + hands, signer-adversarial (λ=1.0)",frozen,extractionmedium,WLASL100,43,0.2953,,0.2798,0.5337,
+4b,"Transformer (T=16): full frame + hands, signer-adversarial (λ=1.0)",frozen,extractionmedium,WLASL100,44,0.2902,,0.2642,0.5337,
+4b,"Transformer (T=16): full frame + hands, minus video mean, signer-adversarial (λ=1.0)",frozen,extractionmedium,WLASL100,42,0.1503,,0.1865,0.3161,
+4b,"Transformer (T=16): full frame + hands, minus video mean, signer-adversarial (λ=1.0)",frozen,extractionmedium,WLASL100,43,0.1606,,0.1658,0.3161,
+4b,"Transformer (T=16): full frame + hands, minus video mean, signer-adversarial (λ=1.0)",frozen,extractionmedium,WLASL100,44,0.1762,,0.1658,0.3109,
+SOTA,"I3D (Inception, from scratch), RGB, 64 frames",-,extractionmedium,WLASL100,42,0.2435,,0.2383,0.4922,
+SOTA,"VKNet (S3D, Kinetics-400 pretrained), RGB + keypoint heatmaps, 64 + 32 frames",-,extractionmedium,WLASL100,42,0.6373,,0.5699,0.8394,
+SOTA,"VKNet (S3D, from scratch), RGB + keypoint heatmaps, 64 + 32 frames",-,extractionmedium,WLASL100,42,0.5181,,0.5337,0.7668,
+0,ResNet50 (layer4 tuned) + frame averaging,-,extractionmedium,WLASL100,42,0.1969,0.1682,0.1658,0.3005,
+1,ResNet50 features + Transformer (T=16),frozen,extractionmedium,WLASL100,42,0.2124,,0.1969,0.4301,
+1,ResNet50 features + Transformer (T=16),frozen,extractionmedium,WLASL100,43,0.2176,,0.1917,0.4093,
+1,ResNet50 features + Transformer (T=16),frozen,extractionmedium,WLASL100,44,0.2435,,0.2228,0.4301,
+1,ResNet50 features + Transformer (T=16),tuned,extractionmedium,WLASL100,42,0.1554,,0.1554,0.285,
+1,ResNet50 features + Transformer (T=16),tuned,extractionmedium,WLASL100,43,0.1658,,0.1762,0.2902,
+1,ResNet50 features + Transformer (T=16),tuned,extractionmedium,WLASL100,44,0.1606,,0.1503,0.3212,
+2,Transformer (T=16): full frame + hands,frozen,extractionmedium,WLASL100,42,0.3057,,0.2642,0.5078,
+2,Transformer (T=16): full frame + hands,frozen,extractionmedium,WLASL100,43,0.285,,0.2591,0.5078,
+2,Transformer (T=16): full frame + hands,frozen,extractionmedium,WLASL100,44,0.3109,,0.2487,0.5078,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionmedium,WLASL100,42,0.3161,,0.2591,0.487,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionmedium,WLASL100,43,0.2902,,0.3005,0.601,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionmedium,WLASL100,44,0.3057,,0.285,0.5285,
+2 (side),Transformer (T=16): hands only,frozen,extractionmedium,WLASL100,42,0.2798,,0.285,0.4974,
+2 (side),Transformer (T=16): hands only,frozen,extractionmedium,WLASL100,43,0.3005,,0.228,0.4456,
+2 (side),Transformer (T=16): hands only,frozen,extractionmedium,WLASL100,44,0.2798,,0.2228,0.5285,
+3 (side),Transformer (T=16): landmarks only,-,extractionmedium,WLASL100,42,0.601,,0.6321,0.8394,
+3 (side),Transformer (T=16): landmarks only,-,extractionmedium,WLASL100,43,0.6062,,0.6632,0.829,
+3 (side),Transformer (T=16): landmarks only,-,extractionmedium,WLASL100,44,0.6632,,0.7047,0.8549,
+4c,"Transformer (T=16): full frame + hands, appearance augmentation (K=4)",frozen,extractionmedium,WLASL100,42,0.3057,,0.2383,0.5492,
+4c,"Transformer (T=16): full frame + hands, appearance augmentation (K=4)",frozen,extractionmedium,WLASL100,43,0.3057,,0.3005,0.5751,
+4c,"Transformer (T=16): full frame + hands, appearance augmentation (K=4)",frozen,extractionmedium,WLASL100,44,0.3057,,0.2746,0.5648,
+4c,"Transformer (T=16): full frame + hands, minus video mean, appearance augmentation (K=4)",frozen,extractionmedium,WLASL100,42,0.2487,,0.2383,0.4352,
+4c,"Transformer (T=16): full frame + hands, minus video mean, appearance augmentation (K=4)",frozen,extractionmedium,WLASL100,43,0.2694,,0.2539,0.4456,
+4c,"Transformer (T=16): full frame + hands, minus video mean, appearance augmentation (K=4)",frozen,extractionmedium,WLASL100,44,0.2642,,0.2694,0.4715,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionmedium,WLASL100,42,0.3679,,0.285,0.5648,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionmedium,WLASL100,43,0.3368,,0.3368,0.5596,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionmedium,WLASL100,44,0.3212,,0.285,0.5959,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionmedium,WLASL100,42,0.5751,,0.5285,0.7461,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionmedium,WLASL100,43,0.5751,,0.5026,0.7358,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionmedium,WLASL100,44,0.544,,0.5181,0.7668,
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionmedium,WLASL100,42,0.6166,,0.6425,0.8756,0.70 0.30
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionmedium,WLASL100,42,0.601,,0.6425,0.8446,0.50 0.50
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionmedium,WLASL100,43,0.6114,,0.6528,0.8342,0.70 0.30
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionmedium,WLASL100,43,0.5855,,0.6425,0.8446,0.50 0.50
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionmedium,WLASL100,44,0.6632,,0.7047,0.8549,1.00 0.00
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionmedium,WLASL100,44,0.6166,,0.6839,0.8653,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionmedium,WLASL100,42,0.6166,,0.6321,0.8549,0.70 0.30
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionmedium,WLASL100,42,0.6062,,0.6269,0.8497,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionmedium,WLASL100,43,0.6114,,0.6632,0.8394,0.95 0.05
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionmedium,WLASL100,43,0.5907,,0.6166,0.8394,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionmedium,WLASL100,44,0.6632,,0.7047,0.8549,1.00 0.00
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionmedium,WLASL100,44,0.6166,,0.6425,0.8446,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionmedium,WLASL100,42,0.6269,,0.6477,0.8705,0.55 0.45
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionmedium,WLASL100,42,0.6218,,0.6425,0.8653,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionmedium,WLASL100,43,0.6166,,0.658,0.8601,0.70 0.30
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionmedium,WLASL100,43,0.5855,,0.6425,0.8497,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionmedium,WLASL100,44,0.6632,,0.6995,0.8808,0.80 0.20
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionmedium,WLASL100,44,0.6218,,0.6684,0.8549,0.50 0.50
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionmedium,WLASL100,42,0.6166,,0.6425,0.8705,0.80 0.05 0.15
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionmedium,WLASL100,42,0.5855,,0.6062,0.8394,0.33 0.33 0.33
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionmedium,WLASL100,43,0.6114,,0.6632,0.8394,0.95 0.05 0.00
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionmedium,WLASL100,43,0.5492,,0.6218,0.8446,0.33 0.33 0.33
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionmedium,WLASL100,44,0.6632,,0.7047,0.8549,1.00 0.00 0.00
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionmedium,WLASL100,44,0.5855,,0.6269,0.8653,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionmedium,WLASL100,42,0.6736,,0.6684,0.8705,0.60 0.40
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionmedium,WLASL100,42,0.6477,,0.658,0.8756,0.50 0.50
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionmedium,WLASL100,43,0.6943,,0.6684,0.8653,0.50 0.50
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionmedium,WLASL100,43,0.6943,,0.6684,0.8653,0.50 0.50
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionmedium,WLASL100,44,0.6736,,0.6943,0.8912,0.55 0.45
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionmedium,WLASL100,44,0.6736,,0.6839,0.8964,0.50 0.50
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionmedium,WLASL100,42,0.6736,,0.6684,0.8705,0.60 0.40 0.00
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionmedium,WLASL100,42,0.6632,,0.658,0.886,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionmedium,WLASL100,43,0.6943,,0.6684,0.8653,0.50 0.50 0.00
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionmedium,WLASL100,43,0.6528,,0.6632,0.886,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionmedium,WLASL100,44,0.6736,,0.7047,0.886,0.80 0.10 0.10
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionmedium,WLASL100,44,0.6477,,0.6425,0.9016,0.33 0.33 0.33
+1,ResNet50 features + Transformer (T=20),frozen,extractionmedium,WLASL100,42,0.2435,,0.171,0.3679,
+1,ResNet50 features + Transformer (T=20),frozen,extractionmedium,WLASL100,43,0.2435,,0.1969,0.3834,
+1,ResNet50 features + Transformer (T=20),frozen,extractionmedium,WLASL100,44,0.2539,,0.1917,0.3782,
+1,ResNet50 features + Transformer (T=24),frozen,extractionmedium,WLASL100,42,0.2435,,0.2021,0.3731,
+1,ResNet50 features + Transformer (T=24),frozen,extractionmedium,WLASL100,43,0.2435,,0.1969,0.3731,
+1,ResNet50 features + Transformer (T=24),frozen,extractionmedium,WLASL100,44,0.2383,,0.2021,0.4197,
+1,ResNet50 features + Transformer (T=28),frozen,extractionmedium,WLASL100,42,0.2383,,0.2021,0.4093,
+1,ResNet50 features + Transformer (T=28),frozen,extractionmedium,WLASL100,43,0.228,,0.1762,0.4301,
+1,ResNet50 features + Transformer (T=28),frozen,extractionmedium,WLASL100,44,0.2332,,0.2073,0.4041,
+1,ResNet50 features + Transformer (T=32),frozen,extractionmedium,WLASL100,42,0.2487,,0.1969,0.4093,
+1,ResNet50 features + Transformer (T=32),frozen,extractionmedium,WLASL100,43,0.228,,0.2021,0.4301,
+1,ResNet50 features + Transformer (T=32),frozen,extractionmedium,WLASL100,44,0.2176,,0.2176,0.4301,
+SOTA,"I3D (Inception, ImageNet + Kinetics-400 pretrained), RGB, 64 frames",-,extractionmedium,WLASL100,42,0.4352,,0.4145,0.6943,
+0,ResNet50 (layer4 tuned) + frame averaging,-,extractioneasy,WLASL100,42,0.2176,0.183,0.1658,0.3161,
+1,ResNet50 features + Transformer (T=16),frozen,extractioneasy,WLASL100,42,0.2383,,0.2332,0.4508,
+1,ResNet50 features + Transformer (T=16),frozen,extractioneasy,WLASL100,43,0.2383,,0.2073,0.4145,
+1,ResNet50 features + Transformer (T=16),frozen,extractioneasy,WLASL100,44,0.2694,,0.2435,0.4404,
+1,ResNet50 features + Transformer (T=16),tuned,extractioneasy,WLASL100,42,0.171,,0.1399,0.3316,
+1,ResNet50 features + Transformer (T=16),tuned,extractioneasy,WLASL100,43,0.1762,,0.1554,0.2953,
+1,ResNet50 features + Transformer (T=16),tuned,extractioneasy,WLASL100,44,0.2021,,0.1295,0.3212,
+2,Transformer (T=16): full frame + hands,frozen,extractioneasy,WLASL100,42,0.3264,,0.2746,0.5078,
+2,Transformer (T=16): full frame + hands,frozen,extractioneasy,WLASL100,43,0.3005,,0.2694,0.5233,
+2,Transformer (T=16): full frame + hands,frozen,extractioneasy,WLASL100,44,0.3109,,0.2383,0.513,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractioneasy,WLASL100,42,0.3109,,0.2798,0.4922,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractioneasy,WLASL100,43,0.3109,,0.2642,0.5596,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractioneasy,WLASL100,44,0.3472,,0.2746,0.4819,
+2 (side),Transformer (T=16): hands only,frozen,extractioneasy,WLASL100,42,0.2798,,0.285,0.4974,
+2 (side),Transformer (T=16): hands only,frozen,extractioneasy,WLASL100,43,0.3005,,0.228,0.4456,
+2 (side),Transformer (T=16): hands only,frozen,extractioneasy,WLASL100,44,0.2798,,0.2228,0.5285,
+3 (side),Transformer (T=16): landmarks only,-,extractioneasy,WLASL100,42,0.601,,0.6321,0.8394,
+3 (side),Transformer (T=16): landmarks only,-,extractioneasy,WLASL100,43,0.6062,,0.6632,0.829,
+3 (side),Transformer (T=16): landmarks only,-,extractioneasy,WLASL100,44,0.6632,,0.7047,0.8549,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractioneasy,WLASL100,42,0.3679,,0.285,0.5648,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractioneasy,WLASL100,43,0.3368,,0.3368,0.5596,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractioneasy,WLASL100,44,0.3212,,0.285,0.5959,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractioneasy,WLASL100,42,0.5751,,0.5285,0.7461,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractioneasy,WLASL100,43,0.5751,,0.5026,0.7358,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractioneasy,WLASL100,44,0.544,,0.5181,0.7668,
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractioneasy,WLASL100,42,0.6166,,0.6425,0.8756,0.70 0.30
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractioneasy,WLASL100,42,0.601,,0.6425,0.8446,0.50 0.50
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractioneasy,WLASL100,43,0.6114,,0.6528,0.8342,0.70 0.30
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractioneasy,WLASL100,43,0.5855,,0.6425,0.8446,0.50 0.50
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractioneasy,WLASL100,44,0.6632,,0.7047,0.8549,1.00 0.00
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractioneasy,WLASL100,44,0.6166,,0.6839,0.8653,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractioneasy,WLASL100,42,0.6062,,0.6425,0.8446,0.85 0.15
+3b,Late fusion: landmarks + full (equal weights),frozen,extractioneasy,WLASL100,42,0.601,,0.6425,0.8497,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractioneasy,WLASL100,43,0.6166,,0.658,0.8446,0.60 0.40
+3b,Late fusion: landmarks + full (equal weights),frozen,extractioneasy,WLASL100,43,0.6062,,0.6528,0.8342,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractioneasy,WLASL100,44,0.6632,,0.7047,0.8653,0.95 0.05
+3b,Late fusion: landmarks + full (equal weights),frozen,extractioneasy,WLASL100,44,0.6166,,0.6632,0.8342,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractioneasy,WLASL100,42,0.6166,,0.6373,0.8653,0.75 0.25
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractioneasy,WLASL100,42,0.6114,,0.6373,0.8705,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractioneasy,WLASL100,43,0.6114,,0.658,0.8497,0.70 0.30
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractioneasy,WLASL100,43,0.5803,,0.6632,0.8342,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractioneasy,WLASL100,44,0.6632,,0.7098,0.8601,0.95 0.05
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractioneasy,WLASL100,44,0.6218,,0.6788,0.8601,0.50 0.50
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractioneasy,WLASL100,42,0.6166,,0.6425,0.8756,0.70 0.00 0.30
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractioneasy,WLASL100,42,0.5751,,0.6321,0.8394,0.33 0.33 0.33
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractioneasy,WLASL100,43,0.6166,,0.658,0.8446,0.60 0.40 0.00
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractioneasy,WLASL100,43,0.5803,,0.6166,0.8394,0.33 0.33 0.33
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractioneasy,WLASL100,44,0.6684,,0.7098,0.8653,0.80 0.15 0.05
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractioneasy,WLASL100,44,0.6062,,0.6321,0.8549,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractioneasy,WLASL100,42,0.6736,,0.6684,0.8705,0.60 0.40
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractioneasy,WLASL100,42,0.6477,,0.658,0.8756,0.50 0.50
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractioneasy,WLASL100,43,0.6943,,0.6684,0.8653,0.50 0.50
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractioneasy,WLASL100,43,0.6943,,0.6684,0.8653,0.50 0.50
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractioneasy,WLASL100,44,0.6736,,0.6943,0.8912,0.55 0.45
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractioneasy,WLASL100,44,0.6736,,0.6839,0.8964,0.50 0.50
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractioneasy,WLASL100,42,0.6788,,0.6528,0.8756,0.40 0.20 0.40
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractioneasy,WLASL100,42,0.6632,,0.658,0.886,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractioneasy,WLASL100,43,0.6943,,0.6684,0.8653,0.50 0.50 0.00
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractioneasy,WLASL100,43,0.6425,,0.6684,0.8808,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractioneasy,WLASL100,44,0.6736,,0.7047,0.886,0.80 0.10 0.10
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractioneasy,WLASL100,44,0.6477,,0.6477,0.8964,0.33 0.33 0.33
+0,ResNet50 (layer4 tuned) + frame averaging,-,extractionstrict,WLASL100,42,0.1865,0.1119,0.1399,0.2694,
+1,ResNet50 features + Transformer (T=16),frozen,extractionstrict,WLASL100,42,0.2073,,0.1503,0.3679,
+1,ResNet50 features + Transformer (T=16),frozen,extractionstrict,WLASL100,43,0.2124,,0.1762,0.3523,
+1,ResNet50 features + Transformer (T=16),frozen,extractionstrict,WLASL100,44,0.228,,0.1865,0.3627,
+1,ResNet50 features + Transformer (T=16),tuned,extractionstrict,WLASL100,42,0.1813,,0.1503,0.2902,
+1,ResNet50 features + Transformer (T=16),tuned,extractionstrict,WLASL100,43,0.1347,,0.1347,0.2746,
+1,ResNet50 features + Transformer (T=16),tuned,extractionstrict,WLASL100,44,0.1606,,0.1399,0.2953,
+2,Transformer (T=16): full frame + hands,frozen,extractionstrict,WLASL100,42,0.285,,0.2332,0.4404,
+2,Transformer (T=16): full frame + hands,frozen,extractionstrict,WLASL100,43,0.2694,,0.2435,0.4508,
+2,Transformer (T=16): full frame + hands,frozen,extractionstrict,WLASL100,44,0.2539,,0.2073,0.487,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionstrict,WLASL100,42,0.285,,0.2332,0.4767,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionstrict,WLASL100,43,0.3005,,0.2694,0.513,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionstrict,WLASL100,44,0.3005,,0.2642,0.4767,
+2 (side),Transformer (T=16): hands only,frozen,extractionstrict,WLASL100,42,0.2435,,0.2228,0.4197,
+2 (side),Transformer (T=16): hands only,frozen,extractionstrict,WLASL100,43,0.2591,,0.2021,0.3886,
+2 (side),Transformer (T=16): hands only,frozen,extractionstrict,WLASL100,44,0.2953,,0.2228,0.4508,
+3 (side),Transformer (T=16): landmarks only,-,extractionstrict,WLASL100,42,0.5959,,0.5803,0.8342,
+3 (side),Transformer (T=16): landmarks only,-,extractionstrict,WLASL100,43,0.6321,,0.5803,0.8342,
+3 (side),Transformer (T=16): landmarks only,-,extractionstrict,WLASL100,44,0.5959,,0.5648,0.829,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionstrict,WLASL100,42,0.2902,,0.2539,0.5026,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionstrict,WLASL100,43,0.3264,,0.2487,0.4663,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionstrict,WLASL100,44,0.2953,,0.2383,0.4819,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionstrict,WLASL100,42,0.4974,,0.4508,0.6477,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionstrict,WLASL100,43,0.5389,,0.4404,0.6891,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionstrict,WLASL100,44,0.5492,,0.4819,0.6891,
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionstrict,WLASL100,42,0.601,,0.5389,0.8187,0.45 0.55
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionstrict,WLASL100,42,0.5959,,0.5492,0.8187,0.50 0.50
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionstrict,WLASL100,43,0.6373,,0.5855,0.829,0.85 0.15
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionstrict,WLASL100,43,0.6114,,0.5648,0.829,0.50 0.50
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionstrict,WLASL100,44,0.6062,,0.5648,0.8394,0.70 0.30
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionstrict,WLASL100,44,0.5803,,0.5596,0.8238,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionstrict,WLASL100,42,0.6062,,0.5544,0.829,0.65 0.35
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionstrict,WLASL100,42,0.5855,,0.544,0.829,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionstrict,WLASL100,43,0.6321,,0.5855,0.8342,0.95 0.05
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionstrict,WLASL100,43,0.5751,,0.5596,0.8083,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionstrict,WLASL100,44,0.601,,0.5855,0.8342,0.80 0.20
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionstrict,WLASL100,44,0.5285,,0.5285,0.8135,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionstrict,WLASL100,42,0.6062,,0.5648,0.8238,0.70 0.30
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionstrict,WLASL100,42,0.5803,,0.5751,0.8083,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionstrict,WLASL100,43,0.6321,,0.5855,0.8394,0.95 0.05
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionstrict,WLASL100,43,0.6062,,0.5596,0.8031,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionstrict,WLASL100,44,0.601,,0.5544,0.8342,0.85 0.15
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionstrict,WLASL100,44,0.5751,,0.5544,0.8083,0.50 0.50
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionstrict,WLASL100,42,0.6166,,0.5596,0.8135,0.50 0.30 0.20
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionstrict,WLASL100,42,0.5544,,0.513,0.7927,0.33 0.33 0.33
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionstrict,WLASL100,43,0.6373,,0.5855,0.8342,0.85 0.05 0.10
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionstrict,WLASL100,43,0.5751,,0.513,0.7979,0.33 0.33 0.33
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionstrict,WLASL100,44,0.6114,,0.5751,0.829,0.60 0.20 0.20
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionstrict,WLASL100,44,0.5285,,0.5337,0.8031,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionstrict,WLASL100,42,0.6373,,0.5959,0.8342,0.50 0.50
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionstrict,WLASL100,42,0.6373,,0.5959,0.8342,0.50 0.50
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionstrict,WLASL100,43,0.6632,,0.5803,0.8187,0.35 0.65
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionstrict,WLASL100,43,0.6477,,0.5959,0.8394,0.50 0.50
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionstrict,WLASL100,44,0.6373,,0.601,0.8446,0.55 0.45
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionstrict,WLASL100,44,0.6269,,0.6062,0.8601,0.50 0.50
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionstrict,WLASL100,42,0.6477,,0.601,0.8446,0.40 0.40 0.20
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionstrict,WLASL100,42,0.6114,,0.5907,0.8342,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionstrict,WLASL100,43,0.6632,,0.5803,0.8342,0.35 0.60 0.05
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionstrict,WLASL100,43,0.6218,,0.5907,0.829,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionstrict,WLASL100,44,0.6425,,0.601,0.8549,0.50 0.40 0.10
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionstrict,WLASL100,44,0.6269,,0.6062,0.8497,0.33 0.33 0.33
+1,ResNet50 features + Transformer (T=16),frozen,extractionmedium,WLASL2000,42,0.0611,,0.053,0.1453,
+1,ResNet50 features + Transformer (T=16),frozen,extractionmedium,WLASL2000,43,0.0611,,0.0541,0.1707,
+1,ResNet50 features + Transformer (T=16),frozen,extractionmedium,WLASL2000,44,0.0616,,0.0551,0.1686,
+2,Transformer (T=16): full frame + hands,frozen,extractionmedium,WLASL2000,42,0.0849,,0.0732,0.2238,
+2,Transformer (T=16): full frame + hands,frozen,extractionmedium,WLASL2000,43,0.0849,,0.0764,0.22,
+2,Transformer (T=16): full frame + hands,frozen,extractionmedium,WLASL2000,44,0.0829,,0.0785,0.2312,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionmedium,WLASL2000,42,0.1026,,0.097,0.2635,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionmedium,WLASL2000,43,0.1046,,0.087,0.2831,
+3,Transformer (T=16): full frame + hands + landmarks,frozen,extractionmedium,WLASL2000,44,0.1117,,0.0938,0.2646,
+2 (side),Transformer (T=16): hands only,frozen,extractionmedium,WLASL2000,42,0.0743,,0.0673,0.2163,
+2 (side),Transformer (T=16): hands only,frozen,extractionmedium,WLASL2000,43,0.0768,,0.0652,0.2131,
+2 (side),Transformer (T=16): hands only,frozen,extractionmedium,WLASL2000,44,0.0768,,0.0647,0.1957,
+3 (side),Transformer (T=16): landmarks only,-,extractionmedium,WLASL2000,42,0.3143,,0.2937,0.5976,
+3 (side),Transformer (T=16): landmarks only,-,extractionmedium,WLASL2000,43,0.333,,0.3001,0.6113,
+3 (side),Transformer (T=16): landmarks only,-,extractionmedium,WLASL2000,44,0.3325,,0.3097,0.6103,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionmedium,WLASL2000,42,0.097,,0.0827,0.2322,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionmedium,WLASL2000,43,0.1001,,0.0907,0.255,
+4d,Transformer (T=16): pose image: full skeleton,frozen,extractionmedium,WLASL2000,44,0.1016,,0.0896,0.2614,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionmedium,WLASL2000,42,0.2299,,0.1856,0.4634,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionmedium,WLASL2000,43,0.2173,,0.1877,0.4533,
+4d,Transformer (T=16): pose images: full skeleton + hand skeletons,frozen,extractionmedium,WLASL2000,44,0.2067,,0.1808,0.4491,
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionmedium,WLASL2000,42,0.3168,,0.2932,0.5986,0.80 0.20
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionmedium,WLASL2000,42,0.3092,,0.2874,0.5832,0.50 0.50
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionmedium,WLASL2000,43,0.333,,0.3001,0.6113,1.00 0.00
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionmedium,WLASL2000,43,0.3194,,0.2895,0.5848,0.50 0.50
+3b,Late fusion: landmarks + hands (val-tuned weights),frozen,extractionmedium,WLASL2000,44,0.3325,,0.3107,0.6108,0.95 0.05
+3b,Late fusion: landmarks + hands (equal weights),frozen,extractionmedium,WLASL2000,44,0.2956,,0.2821,0.5477,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionmedium,WLASL2000,42,0.3148,,0.2948,0.5923,0.90 0.10
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionmedium,WLASL2000,42,0.2744,,0.2598,0.5159,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionmedium,WLASL2000,43,0.3335,,0.3028,0.6151,0.95 0.05
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionmedium,WLASL2000,43,0.3219,,0.2932,0.5854,0.50 0.50
+3b,Late fusion: landmarks + full (val-tuned weights),frozen,extractionmedium,WLASL2000,44,0.334,,0.3112,0.6098,0.85 0.15
+3b,Late fusion: landmarks + full (equal weights),frozen,extractionmedium,WLASL2000,44,0.3108,,0.298,0.5721,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionmedium,WLASL2000,42,0.3168,,0.2932,0.571,0.75 0.25
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionmedium,WLASL2000,42,0.3027,,0.2853,0.5329,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionmedium,WLASL2000,43,0.334,,0.3017,0.6124,0.90 0.10
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionmedium,WLASL2000,43,0.3108,,0.2842,0.5573,0.50 0.50
+3b,Late fusion: landmarks + full_hands (val-tuned weights),frozen,extractionmedium,WLASL2000,44,0.333,,0.3118,0.6082,0.90 0.10
+3b,Late fusion: landmarks + full_hands (equal weights),frozen,extractionmedium,WLASL2000,44,0.3012,,0.2784,0.5498,0.50 0.50
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionmedium,WLASL2000,42,0.3178,,0.2953,0.5891,0.80 0.10 0.10
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionmedium,WLASL2000,42,0.2683,,0.2529,0.5228,0.33 0.33 0.33
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionmedium,WLASL2000,43,0.334,,0.3028,0.6098,0.80 0.05 0.15
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionmedium,WLASL2000,43,0.3082,,0.2794,0.5721,0.33 0.33 0.33
+3b,Late fusion: landmarks + full + hands (val-tuned weights),frozen,extractionmedium,WLASL2000,44,0.334,,0.3102,0.614,0.90 0.05 0.05
+3b,Late fusion: landmarks + full + hands (equal weights),frozen,extractionmedium,WLASL2000,44,0.2855,,0.2773,0.5387,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionmedium,WLASL2000,42,0.3269,,0.3043,0.6204,0.65 0.35
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionmedium,WLASL2000,42,0.3264,,0.3006,0.6124,0.50 0.50
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionmedium,WLASL2000,43,0.3461,,0.3192,0.6379,0.50 0.50
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionmedium,WLASL2000,43,0.3461,,0.3192,0.6379,0.50 0.50
+3b,Late fusion: landmarks + skeleton (val-tuned weights),frozen,extractionmedium,WLASL2000,44,0.3416,,0.3229,0.6262,0.75 0.25
+3b,Late fusion: landmarks + skeleton (equal weights),frozen,extractionmedium,WLASL2000,44,0.3284,,0.3181,0.6103,0.50 0.50
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionmedium,WLASL2000,42,0.3284,,0.3049,0.597,0.55 0.25 0.20
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionmedium,WLASL2000,42,0.3148,,0.3001,0.5668,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionmedium,WLASL2000,43,0.3461,,0.3192,0.6379,0.50 0.50 0.00
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionmedium,WLASL2000,43,0.3214,,0.3028,0.5917,0.33 0.33 0.33
+3b,Late fusion: landmarks + skeleton + full_hands (val-tuned weights),frozen,extractionmedium,WLASL2000,44,0.3416,,0.3229,0.6262,0.75 0.25 0.00
+3b,Late fusion: landmarks + skeleton + full_hands (equal weights),frozen,extractionmedium,WLASL2000,44,0.3143,,0.2975,0.5832,0.33 0.33 0.33

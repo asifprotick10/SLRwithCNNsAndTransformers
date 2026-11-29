@@ -1,0 +1,15 @@
+# Python 3.11 (tested with 3.11.5). The CUDA 12.4 build of torch is only needed for the baseline training notebooks:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu124
+mediapipe==0.10.14          # needs the legacy mp.solutions API (removed in later releases)
+opencv-contrib-python==5.1.0.95
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+tqdm==4.70.1
+torch==2.6.0
+torchvision==0.21.0
+ipykernel==7.4.0
+nbformat==5.11.1
+nbconvert==7.17.2           # only to run the notebooks from the command line (jupyter nbconvert --execute)

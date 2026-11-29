@@ -1,0 +1,7 @@
+dataset,subset,videos_with_frames,videos,frames,frames_per_video
+extractionstrict,WLASL2000,11184,11184,159514,14.3
+extractionstrict,WLASL100,1086,1086,14361,13.2
+extractionmedium,WLASL2000,11184,11184,437341,39.1
+extractionmedium,WLASL100,1086,1086,42118,38.8
+extractioneasy,WLASL2000,11184,11184,437341,39.1
+extractioneasy,WLASL100,1086,1086,42118,38.8
