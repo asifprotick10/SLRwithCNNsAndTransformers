@@ -32,3 +32,6 @@ figures/reallife_*
 .ipynb_checkpoints/
 __pycache__/
 .venv*/
+
+# Downloaded automatically by 14_step5_i3d.ipynb
+pretrained/*.pt

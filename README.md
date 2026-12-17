@@ -1,12 +1,12 @@
 # Word-level sign language recognition on WLASL
 
-ELE588 course project. We recognise single American Sign Language signs (one word, or *gloss*, per video) on WLASL, using our own
-video-level split of the videos that are still available. The notebooks in this folder reproduce everything, from the data split to
-the final figures, when run in order.
+ELE588 course project. The project recognises single American Sign Language signs (one word, or *gloss*, per video) on WLASL,
+using a video-level split of the videos that are still available. The notebooks in this folder reproduce everything, from the data
+split to the final figures, when they are run in order.
 
-**Main result.** Models that see *where the body and hands are* beat models that look at the pixels. Late fusion of MediaPipe
+**Main result.** Models that see *where the body and hands are* outperform models that look at the pixels. Late fusion of MediaPipe
 landmarks and pose images reaches **67.7 ± 1.2 % top-1 / 87.6 % top-5 on WLASL100** and **31.5 ± 0.8 % / 62.8 % on WLASL2000
-(1,886 glosses)**. Re-trained on exactly the same split and frames, VKNet gets 57.0 % and I3D 41.5 % on WLASL100.
+(1,886 glosses)**. Re-trained on exactly the same split and frames, VKNet reaches 57.0 % and I3D 41.5 % on WLASL100.
 
 All accuracies are per test video. "±" is the standard deviation over 3 seeds (42, 43, 44), divided by n. Chance is 1 % for WLASL100
 and 0.05 % for WLASL2000.
@@ -16,47 +16,51 @@ and 0.05 % for WLASL2000.
 | Path | Contents |
 |---|---|
 | `01_…` – `19_….ipynb` | The pipeline, in run order (table below) |
-| `videos/` | **Put the raw WLASL videos here** as `<video_id>.mp4` (empty in the submission) |
-| `reallife_videos/` | Put your own recordings here for notebooks 17–19 (empty in the submission) |
+| `videos/` | Location of the raw WLASL videos, as `<video_id>.mp4` (empty in the submission) |
+| `reallife_videos/` | Location of new recordings for notebooks 17–19 (empty in the submission) |
 | `collages/` | Output of notebook 19 (empty in the submission) |
 | `WLASL_v0.3.json` | Official WLASL metadata: glosses, video ids, signer ids, person boxes |
-| `split_wlasl100.json`, `split_wlasl2000.json` | Our splits (notebook 01 rebuilds them identically) |
+| `split_wlasl100.json`, `split_wlasl2000.json` | The splits used for all experiments (notebook 01 rebuilds them identically) |
 | `extraction_log.jsonl`, `extraction_summary.csv` | Per-video log and frame counts of the extraction (notebook 02) |
 | `results.csv` | Every result in this README, one row per model and seed; notebooks replace their own rows when re-run |
 | `figures/` | All figures, as `.pdf` (fonts embedded) and `.svg` (editable text) |
-| `pretrained/i3d_rgb_imagenet_kinetics400.pt` | I3D ImageNet + Kinetics-400 weights (`rgb_imagenet.pt` from piergiaj/pytorch-i3d), used by notebook 14 |
+| `pretrained/` | Location of the I3D ImageNet + Kinetics-400 weights, which notebook 14 downloads automatically (see below) |
 | `executed/` | Executed copies of the runs with other settings (extraction types, WLASL2000, frames per video T) |
 | `baseline/` | The earlier frame-level study that motivated the video-level split (see the end of this file) |
 | `requirements.txt` | Python packages |
 
-Everything else (frames, features, checkpoints, logs) is created by the notebooks next to them. The notebooks keep the outputs of our
-runs, so all results can be read without running anything.
+Everything else (frames, features, checkpoints, logs) is created by the notebooks next to them. The notebooks keep the outputs of the
+reported runs, so all results can be read without running anything.
 
 ## Setup
 
-1. **Python 3.11** and the packages:
+1. **Python 3.11** and the packages are installed with:
    ```bash
    python3.11 -m venv .venv
    .venv/bin/pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu124
    .venv/bin/python -m ipykernel install --user --name slr --display-name "Python (SLR)"
    ```
-   MediaPipe must be **0.10.14**: the code uses the `mediapipe.solutions` API, which later releases removed.
-2. **Videos.** Put the WLASL videos in `videos/` as `videos/<video_id>.mp4` (we had 11,292 of the 21,083 listed in `WLASL_v0.3.json`;
-   the rest are no longer online). To keep them elsewhere, set the environment variable `WLASL_VIDEOS=/path/to/videos` before
-   starting Jupyter; every notebook that reads raw videos uses it.
-3. **Hardware we used:** Linux, NVIDIA RTX 6000 Ada (48 GB), 16 CPU threads, 125 GB RAM. WLASL100 needs far less; WLASL2000 needs up
-   to about 60 GB of RAM in notebook 07. Disk: the three frame datasets take 1.6, 4.5 and 5.0 GB.
-   Notebooks 02 and 07 run MediaPipe in 16 parallel processes (`WORKERS`) using Linux's `fork`; on Windows set `WORKERS = 0` in
-   notebook 02 (single process) and use Linux or WSL for notebook 07.
+   MediaPipe must be version **0.10.14**: the code uses the `mediapipe.solutions` API, which later releases removed.
+2. **Videos.** The WLASL videos are expected in `videos/` as `videos/<video_id>.mp4` (11,292 of the 21,083 videos listed in
+   `WLASL_v0.3.json` were available; the rest are no longer online). Another location can be used by setting the environment
+   variable `WLASL_VIDEOS=/path/to/videos` before Jupyter is started; every notebook that reads raw videos uses it.
+3. **Pretrained I3D weights.** Notebook 14 downloads `i3d_rgb_imagenet_kinetics400.pt` (about 49 MB, `models/rgb_imagenet.pt` of the
+   public repository piergiaj/pytorch-i3d) into `pretrained/` the first time it runs, and checks it against the SHA-256 of the file
+   used for the reported results. No manual step is needed. The Kinetics-400 weights of VKNet (notebook 15) are downloaded by
+   torchvision in the same way.
+4. **Hardware used:** Linux, NVIDIA RTX 6000 Ada (48 GB), 16 CPU threads, 125 GB RAM. WLASL100 needs far less; WLASL2000 needs up to
+   about 60 GB of RAM in notebook 07. Disk: the three frame datasets take 1.6, 4.5 and 5.0 GB.
+   Notebooks 02 and 07 run MediaPipe in 16 parallel processes (`WORKERS`) using Linux's `fork`. On Windows, notebook 02 runs in a
+   single process with `WORKERS = 0`, and notebook 07 requires Linux or WSL.
 
 ## Running the notebooks
 
-Open each notebook with the **Python (SLR)** kernel and *Run All*, in the order below. Each notebook only needs the outputs of the
-notebooks above it. Without Jupyter's interface:
+Each notebook is opened with the **Python (SLR)** kernel and run from top to bottom (*Run All*), in the order below. Each notebook
+only needs the outputs of the notebooks above it. Without Jupyter's interface, a notebook can be run with:
 ```bash
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 04_step0_resnet_crossfit.ipynb
 ```
-All random choices use fixed seeds and the GPU code runs in deterministic mode: re-running gives the same splits, frames and numbers.
+All random choices use fixed seeds and the GPU code runs in deterministic mode, so re-running gives the same splits, frames and numbers.
 
 | # | Notebook | What it does | Runtime (WLASL100) |
 |---|---|---|---|
@@ -68,43 +72,47 @@ All random choices use fixed seeds and the GPU code runs in deterministic mode: 
 | 06 | `step1_transformer` | Step 1: temporal Transformer on 16 frames per video | ~1 min |
 | 07 | `step2_3_hands_landmarks` | MediaPipe Hands + Pose on the original videos: hand crops (+ ResNet-50 features) and body / hand landmarks | ~5 min |
 | 08 | `step2_3_transformer` | Steps 2–3: full frame + hands, + landmarks (mid fusion), hands only, landmarks only | ~2 min |
-| 09 | `step4a_remove_appearance` | Step 4a: subtract each video's mean feature / frame differences | a few min |
+| 09 | `step4a_remove_appearance` | Step 4a: each video's mean feature subtracted / frame differences | a few min |
 | 10 | `step4b_signer_adversarial` | Step 4b: signer-adversarial training (gradient reversal) | a few min |
 | 11 | `step4c_appearance_augmentation` | Step 4c: 4 appearance-augmented copies of every frame and hand crop | ~8 min |
 | 12 | `step4d_pose_images` | Step 4d: skeleton images of body and hands → frozen ResNet-50 → Transformer | ~2 min |
-| 13 | `step3b_late_fusion` | Step 3b: late fusion of the trained streams, weights chosen on val (**the best model**). Needs 06, 08 and 12 | < 1 min |
+| 13 | `step3b_late_fusion` | Step 3b: late fusion of the trained streams, weights chosen on val (**the best model**); needs 06, 08 and 12 | < 1 min |
 | 14 | `step5_i3d` | I3D baseline, pretrained (ImageNet + Kinetics-400) and from scratch, official WLASL recipe (64,000 steps) | ~3.2 h per run |
 | 15 | `step5_vknet` | VKNet baseline (NLA-SLR's video + keypoint network), Kinetics-400 pretrained and from scratch | ~1 h per run |
 | 16 | `step6_results_figures` | Results figures: results ladder, frames per video T, where the best model fails | seconds |
-| 17 | `reallifetest` | Recognises signs in **your own videos** with the best model; lists the glosses it is most confident about | ~10–30 s per video |
+| 17 | `reallifetest` | Recognises signs in **new recordings** with the best model; lists the glosses it is most confident about | ~10–30 s per video |
 | 18 | `backgroundremoverealvideos` | Saves a background-removed copy `<name>_bkremoved.mp4` of each video in `reallife_videos/` | seconds per video |
-| 19 | `collages` | 2 × 2 video collages: two WLASL signers above, your two recordings of the same gloss below | seconds |
+| 19 | `collages` | 2 × 2 video collages: two WLASL signers above, two new recordings of the same gloss below | seconds |
 
-Notebooks 13–15 are independent of each other; 16–19 only need 13 (and your own videos for 17–19).
+Notebooks 13–15 are independent of each other; 16–19 only need 13 (and new recordings for 17–19).
 
 ## Other settings
 
-The first code cell of each notebook holds its settings. Change the default value there, or set the environment variable before
-running (e.g. `WLASL_DATASET=extractionstrict jupyter nbconvert … --output executed/<name>_extractionstrict_wlasl100.ipynb`).
+The first code cell of each notebook holds its settings. A setting is changed either by editing its default value there or by
+setting the environment variable before the notebook is run (e.g. `WLASL_DATASET=extractionstrict jupyter nbconvert …
+--output executed/<name>_extractionstrict_wlasl100.ipynb`).
 
 | Setting | Notebooks | Values |
 |---|---|---|
 | `WLASL_DATASET` | 04–08, 12, 13 | `extractionmedium` (default), `extractionstrict`, `extractioneasy` |
-| `WLASL_SUBSET` | 04–08, 12, 13 | `100` (default) or `2000` (our 1,886-gloss split) |
+| `WLASL_SUBSET` | 04–08, 12, 13 | `100` (default) or `2000` (the 1,886-gloss split) |
 | `STEP0_FEATURES` | 05 | `frozen,tuned` (default); `frozen` for WLASL2000, which has no step-0 cross-fit |
-| `STEP1_T`, `STEP1_FEATURES` | 06 | frames per video (default 16; we also ran 20, 24, 28, 32 with `STEP1_FEATURES=frozen`) |
+| `STEP1_T`, `STEP1_FEATURES` | 06 | frames per video (default 16; 20, 24, 28, 32 were also run with `STEP1_FEATURES=frozen`) |
 | `STEP5_INITS` | 14, 15 | `pretrained,scratch` (default), or one of them |
 | `WLASL_VIDEOS` | 01–03, 07, 11, 17, 19 | folder of the raw videos (default `videos`) |
-| `MIRROR` (in the notebook) | 17 | `True` if your camera app mirrored the recording |
+| `MIRROR` (in the notebook) | 17 | `True` when the camera app mirrored the recording |
 
-* **Other extraction type** (WLASL100): run 04, 05, 06, 07, 08, 12, 13 with `WLASL_DATASET=extractionstrict` (or `extractioneasy`).
-* **WLASL2000**: run 05 with `STEP0_FEATURES=frozen`, 06 with `STEP1_FEATURES=frozen`, then 07, 08, 12, 13, all with `WLASL_SUBSET=2000`
-  (about 1 h 55 min in total, 43 min of it in notebook 07). Notebooks 04, 09–11, 14 and 15 were run on WLASL100 only.
-* **Your own videos**: put them in `reallife_videos/` (any format FFmpeg reads: `.mp4`, `.avi`, `.mov`, …). Name a file after the gloss
-  you sign (`cow.mp4`, `cow2.mp4`) to have the prediction checked. Record one sign per video, upper body and both hands visible. The
-  model only knows the 100 WLASL100 glosses. For notebook 19, edit the list `COLLAGES` (WLASL video ids and your file names).
+* **Other extraction type** (WLASL100): notebooks 04, 05, 06, 07, 08, 12 and 13 are run with `WLASL_DATASET=extractionstrict`
+  (or `extractioneasy`).
+* **WLASL2000**: notebook 05 is run with `STEP0_FEATURES=frozen` and 06 with `STEP1_FEATURES=frozen`, followed by 07, 08, 12 and 13,
+  all with `WLASL_SUBSET=2000` (about 1 h 55 min in total, 43 min of it in notebook 07). Notebooks 04, 09–11, 14 and 15 were run on
+  WLASL100 only.
+* **New recordings**: the videos are placed in `reallife_videos/` (any format FFmpeg reads: `.mp4`, `.avi`, `.mov`, …). When a file
+  is named after the gloss that is signed (`cow.mp4`, `cow2.mp4`), the prediction is checked against it. Each recording should
+  contain one sign, with the upper body and both hands visible. The model only knows the 100 WLASL100 glosses. For notebook 19, the
+  list `COLLAGES` holds the WLASL video ids and the file names of the recordings.
 
-**I3D note.** Notebook 14 trains for the official 64,000 steps without early stopping. Our reported pretrained run was stopped at
+**I3D note.** Notebook 14 trains for the official 64,000 steps without early stopping. The reported pretrained run was stopped at
 epoch 337 (of 548) because its learning rate had decayed to ~6e-9 by epoch ~150 and validation stayed flat; the best-val checkpoint
 (epoch 106) is reported, which is what a full run also reports unless validation improves later. The scratch number comes from an
 earlier 100-epoch run of the same recipe (best epoch 70), so a full 64,000-step run may differ slightly.
@@ -150,14 +158,14 @@ model (same frames; their inputs come from the original videos).
 
 | Model | Initialised from | Top-1 | Top-5 |
 |---|---|---|---|
-| **Ours: landmarks + pose images (3 seeds)** | ImageNet (frozen) | **67.7** | **87.6** |
+| **This project: landmarks + pose images (3 seeds)** | ImageNet (frozen) | **67.7** | **87.6** |
 | VKNet (S3D, RGB + keypoint heatmaps) | Kinetics-400 | 57.0 | 83.9 |
 | VKNet | scratch | 53.4 | 76.7 |
 | I3D (RGB) | ImageNet + Kinetics-400 | 41.5 | 69.4 |
 | I3D | scratch | 23.8 | 49.2 |
 
-* No WLASL-trained checkpoints are used: the official ones were trained on videos that are in our test set.
-* VKNet as run here: MediaPipe keypoints (as in our models) instead of HRNet, no language parts, one training stage, 60 epochs,
+* No WLASL-trained checkpoints are used: the official ones were trained on videos that are in this test set.
+* VKNet as run here: MediaPipe keypoints (as in the other models) instead of HRNet, no language parts, one training stage, 60 epochs,
   learning rate 1e-4 and BatchNorm momentum 0.1 (the official 1e-3 / 0.001 did not train in one stage).
 * Published numbers (I3D 65.9 %, NLA-SLR 91.5 % on WLASL100) use the official split with all its videos and are not directly comparable.
 
@@ -173,7 +181,7 @@ model (same frames; their inputs come from the original videos).
 | `hand_crops_examples_*`, `step4c_augmentation_examples`, `step4d_pose_images_examples_*` | 07, 11, 12 | Model inputs |
 | `step3b_fusion_weights_*` | 13 | Validation accuracy vs fusion weight |
 | `results_ladder_wlasl100`, `results_t_sweep_wlasl100`, `results_imbalance_analysis_wlasl100` | 16 | Results figures |
-| `reallife_<video>` | 17 | Your own videos: frames, pose images and top-5 words (not included) |
+| `reallife_<video>` | 17 | New recordings: frames, pose images and top-5 words (not included) |
 
 ## Baseline study (`baseline/`)
 
@@ -189,6 +197,6 @@ model (same frames; their inputs come from the original videos).
 | `executed_trainAttn_videosplit_wlasl100.ipynb` | WLASL100 video-level split | 11.0 % (frames), 10.9 % top-1 / 23.8 % top-5 (videos) |
 
 With a frame-level split, frames of the same video end up in both training and test, so the model recognises the video (signer,
-clothing, framing) instead of the sign. That is why all further work uses the video-level splits. The baseline notebooks are records
-of those runs: they use the paths of the machine they ran on and the earlier single frame folder (`extracted/`), so they are not
-meant to be re-run from this folder.
+clothing, framing) instead of the sign. For this reason all further work uses the video-level splits. The baseline notebooks are
+records of those runs: they use the paths of the machine they ran on and the earlier single frame folder (`extracted/`), so they are
+not meant to be re-run from this folder.

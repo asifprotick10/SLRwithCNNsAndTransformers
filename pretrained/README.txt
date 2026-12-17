@@ -1,0 +1,1 @@
+The I3D ImageNet + Kinetics-400 weights (i3d_rgb_imagenet_kinetics400.pt, from piergiaj/pytorch-i3d) are downloaded into this folder automatically by 14_step5_i3d.ipynb the first time it runs, and are checked against the SHA-256 of the file used for the reported results.

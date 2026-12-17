@@ -1,1 +1,1 @@
-19_collages.ipynb writes <gloss>_collage.mp4 here.
+19_collages.ipynb writes <gloss>_collage.mp4 into this folder.
